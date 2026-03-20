@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forms</title>
+</head>
+
+<body>
+    <form action="backend.php" method="post">
+
+        <h1>Survey Form</h1><br>
+        <div>
+            <h2>Please Complete your survey below: </h2>
+        </div>
+        <div>
+            <h2>Contact Information:</h2><br>
+            Your Name : <input type="text" name="My Name" id="Name"><br>
+            Last Name: <input type="text" name="My Last Name" id="lastname"><br>
+            Email Address : <input type="email" name="My Email" id="email"><br>
+            Phone Number : <input type="tel" name="My Phone Number" id="phone"><br>
+        </div>
+        <div>
+            <h2>Geographic Information:</h2>
+            Country : <input type="text" name="My Country" id="India"><br>
+            State : <input type="text" name="My State" id="Maharashtra"><br>
+            City : <input type="text" name="My City" id="Pune"><br>
+            Zip Code : <input type="number" name="My Zip Code" id="411033"><br>
+        </div>
+
+        <div>
+            <h2>How did you hear about us?</h2>
+            Web Search : <input type="radio" name="Source" id="Web Search"><br>
+            Social Media : <input type="radio" name="Source" id="Social Media"><br>
+            Family or Friends : <input type="radio" name="Source" id="Family or Friends"><br>
+            Other : <input type="radio" name="Source" id="Other"><br>
+        </div>
+
+        <div>
+            <h2>Thank you for completing the survey form!</h2>
+            <input type="submit" value="Submit">
+            <input type="reset" value="Reset">
+        </div>
+
+</body>
+
+</html>

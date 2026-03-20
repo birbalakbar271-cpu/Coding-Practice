@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Pro Gold Calculator</title>
+
+<style>
+body { font-family: Arial; background:#f4f6f9; padding:20px;}
+.container { background:#fff; padding:20px; border-radius:10px; width:800px;}
+h3 { margin-bottom:10px;}
+
+.row { display:flex; gap:10px; margin-bottom:10px;}
+input { padding:5px; width:80px;}
+button { padding:5px 10px; cursor:pointer;}
+
+.broker { border:1px solid #ccc; padding:10px; border-radius:8px; width:32%;}
+.entry { display:flex; gap:5px; margin-bottom:5px;}
+
+.summary { margin-top:20px; background:#f9f9f9; padding:10px; border-radius:8px;}
+.table { margin-top:20px; width:100%; border-collapse:collapse;}
+.table th, .table td { border:1px solid #ccc; padding:5px; text-align:center;}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h3>🔥 Pro Gold Calculator (Total: 10)</h3>
+
+<div class="row">
+
+<div class="broker" id="A">
+<h4>Broker A</h4>
+<div class="entries"></div>
+<button onclick="addRow('A')">+ Add</button>
+</div>
+
+<div class="broker" id="B">
+<h4>Broker B</h4>
+<div class="entries"></div>
+<button onclick="addRow('B')">+ Add</button>
+</div>
+
+<div class="broker" id="C">
+<h4>Broker C</h4>
+<div class="entries"></div>
+<button onclick="addRow('C')">+ Add</button>
+</div>
+
+</div>
+
+<div class="summary">
+<p><b>Total Bought:</b> <span id="bought">0</span></p>
+<p><b>Remaining:</b> <span id="remaining">10</span></p>
+<p><b>Total Cost:</b> <span id="total">0</span></p>
+<p><b>Average Price:</b> <span id="avg">0</span></p>
+</div>
+
+<h3>📊 Trading History</h3>
+<table class="table" id="history">
+<tr>
+<th>Broker</th>
+<th>Qty</th>
+<th>Price</th>
+<th>Total</th>
+</tr>
+</table>
+
+</div>
+
+<script>
+
+let TOTAL_QTY = 10;
+
+function addRow(broker) {
+    let container = document.querySelector(`#${broker} .entries`);
+
+    let div = document.createElement("div");
+    div.className = "entry";
+
+    div.innerHTML = `
+        <input type="number" placeholder="Qty" oninput="calculate()">
+        <input type="number" placeholder="Price" oninput="calculate()">
+    `;
+
+    container.appendChild(div);
+}
+
+function calculate() {
+    let bought = 0;
+    let totalCost = 0;
+
+    let historyTable = document.getElementById("history");
+    historyTable.innerHTML = `
+    <tr>
+    <th>Broker</th>
+    <th>Qty</th>
+    <th>Price</th>
+    <th>Total</th>
+    </tr>`;
+
+    ["A","B","C"].forEach(broker => {
+        let rows = document.querySelectorAll(`#${broker} .entry`);
+
+        rows.forEach(row => {
+            let qty = parseFloat(row.children[0].value) || 0;
+            let price = parseFloat(row.children[1].value) || 0;
+
+            if(qty > 0 && price > 0) {
+                bought += qty;
+                totalCost += qty * price;
+
+                let tr = document.createElement("tr");
+                tr.innerHTML = `
+                    <td>${broker}</td>
+                    <td>${qty}</td>
+                    <td>${price}</td>
+                    <td>${qty * price}</td>
+                `;
+                historyTable.appendChild(tr);
+            }
+        });
+    });
+
+    let remaining = TOTAL_QTY - bought;
+    let avg = bought > 0 ? totalCost / bought : 0;
+
+    document.getElementById("bought").innerText = bought;
+    document.getElementById("remaining").innerText = remaining;
+    document.getElementById("total").innerText = totalCost;
+    document.getElementById("avg").innerText = avg.toFixed(2);
+}
+
+// Default 1 row per broker
+addRow('A');
+addRow('B');
+addRow('C');
+
+</script>
+
+</body>
+</html>
